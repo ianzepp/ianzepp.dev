@@ -20,9 +20,16 @@ development. Prefer method and falsifiable systems over raw commit volume.
 
 ## Current website technical claims
 
-- Faber/Radix: a statically typed language and its Rust compiler. Current
-  public release is 1.16. No prior PL-theory background. The TypeScript-to-Rust
-  rewrite deleted 247,791 lines with no loss of test coverage.
+- Faber/Radix: a statically typed language for systems and GPU code, designed
+  to be written by coding agents and read by humans. One binary compiles the
+  same source to native code, Apple Metal, and NVIDIA PTX. Radix is its
+  compiler (HIR, AIR, MIR, KIR). Optional backends emit Rust, C, Go,
+  TypeScript, Swift, Python, and WebAssembly. Experimental through 1.x;
+  stability begins at 2.0. Documentation: https://faberlang.org. Paper 00:
+  https://faberlang.org/papers/00-introducing-faber/. Proof suite:
+  https://github.com/faberlang/proof. No prior PL-theory background. The
+  TypeScript-to-Rust rewrite deleted 247,791 lines with no loss of test
+  coverage.
 - Swarm: a Rust multi-agent runtime (mail, CRM, storage, payments, MCP tool
   servers, LLM execution) behind one authenticated HTTP boundary. Fleet
   dispatch uses durable message references and bounded summaries.
@@ -34,16 +41,11 @@ development. Prefer method and falsifiable systems over raw commit volume.
   user space, where the AI agent is PID 1. Closer in kind to later Hermes or
   recent Grok Bot-style agent platforms than to a chat runtime. Not a claim
   of priority, and not a comparison to Claude Code.
-- Vivi: a local-first project mailspace and coordination toolkit for LLM
-  agents (tasks, agent-to-agent mail inside the mailspace, memos, roles,
-  and work graphs in .vivi/, plus Tugboat, Speedboat, and Pump). Cluster
-  dispatch via Pump/pools across a multi-machine cluster (Docker, SSH,
-  Fly.io, RunPod), loopback LLM proxy, and credential pools. vivi-mail
-  is email transport, IMAP/SMTP sync, and a local archive. vivi-server
-  is a public rendezvous server for Vivi chat, with rooms backed by real
-  Vivi mailspaces.
+- Vivi: three sibling repositories (vivi, vivi-mail, vivi-server). Built
+  distributed dispatch for agentic engineering jobs across a multi-machine
+  cluster.
 - GitHub: more than 100 public repositories on the personal account.
-- Cassio / Vivarium: transcript evidence and mailspace coordination for agent
+- Cassio / Vivi: transcript evidence and cluster dispatch for agent
   fleets. Quote scale in general terms (thousands of sessions, hundreds of
   millions of tokens), not stale inventory counts.
 
@@ -53,9 +55,9 @@ development. Prefer method and falsifiable systems over raw commit volume.
 - Programs: Faber/Radix, Minted Geek Swarm, Field Board, The Trials, Monk,
   kernel lineage, plus satellites (Cephalopodic, Gofolio, LegacyLens, QRStatic)
 - Method: goal → phases → slice → commit → audit; human charter/audit vs agent coordination
-- Skills: repo-owned agent skill library
+- Skills: repo-owned agent skill library, including Shipyard (idea through polish)
 - Story: seven acts, 1996—present
-- Case studies: deep retrospectives on seven projects — Radix compiler,
+- Case studies: deep retrospectives on seven projects — Faber and the Radix compiler,
   Monk OS Kernel, Monk API, Field Board, The Substrate, Minted Geek Swarm,
   The First Protocols (origin story). See /case-studies/*.html for individual
   pages; the index is /case-studies/.
@@ -80,20 +82,21 @@ development. Prefer method and falsifiable systems over raw commit volume.
 ## Key links
 
 - GitHub profile: https://github.com/ianzepp
-- Faber language site: https://www.faberlang.dev
+- Faber language site: https://faberlang.org
+- Faber Paper 00: https://faberlang.org/papers/00-introducing-faber/
 - Faber GitHub org: https://github.com/faberlang
+- Faber proof suite: https://github.com/faberlang/proof
 - Faber tree-sitter grammar: https://github.com/ianzepp/tree-sitter-faber
-- Field Board source: https://github.com/ianzepp/gauntlet-week-1
-- Monk platform: https://github.com/ianzepp/monk-api
+- Shipyard: https://github.com/ianzepp/shipyard
 - Vivi: https://github.com/ianzepp/vivi
 - Vivi-mail: https://github.com/ianzepp/vivi-mail
 - Vivi-server: https://github.com/ianzepp/vivi-server
 - Case studies:
-  - Radix compiler retrospective: https://ianzepp.dev/case-studies/radix-retrospective.html
+  - Faber and the Radix compiler: https://ianzepp.dev/case-studies/radix-retrospective.html
   - Monk OS Kernel: https://ianzepp.dev/case-studies/monk-os-kernel.html
   - Monk API: https://ianzepp.dev/case-studies/monk-api.html
   - Field Board: https://ianzepp.dev/case-studies/fieldboard.html
-  - The Substrate (Cassio + Vivarium): https://ianzepp.dev/case-studies/the-substrate.html
+  - The Substrate (Cassio + Vivi): https://ianzepp.dev/case-studies/the-substrate.html
   - Minted Geek Swarm: https://ianzepp.dev/case-studies/minted-geek-swarm.html
   - The First Protocols (origin): https://ianzepp.dev/case-studies/the-first-protocols.html
 - Contact: mailto:ian.zepp@gmail.com

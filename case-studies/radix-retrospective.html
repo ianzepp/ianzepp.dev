@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Roadmap retrospective for the Radix compiler: 77 releases through the 1.0 RC, 5 pivots, 7 months from a TypeScript prototype to a Rust-based release candidate with GPU codegen.">
+  <meta name="description" content="Faber and the Radix compiler: a statically typed language for systems and GPU code, and the seven-month arc from a TypeScript prototype to a Rust compiler with GPU codegen.">
   <meta name="theme-color" content="#14100f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314100f'/%3E%3Crect width='64' height='3' fill='%23c9a24a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ece6da'%3EIZ%3C/text%3E%3C/svg%3E">
-  <title>Radix Compiler Retrospective &mdash; Ian Zepp</title>
+  <title>Faber and the Radix compiler &mdash; Ian Zepp</title>
   <style>
     @font-face {
       font-family: "Cinzel";
@@ -396,6 +396,7 @@
         <a href="/">Home</a>
         <a href="/case-studies/" class="active" aria-current="location">Work</a>
         <a href="/hire.html">Hire</a>
+        <a href="https://faberlang.org" rel="noopener">Faber</a>
         <a href="/genz.html">Gen Z</a>
       </div>
     </nav>
@@ -405,8 +406,8 @@
     <div class="page-header">
       <div class="col">
         <a class="back" href="/case-studies/">&larr; All work</a>
-        <h1>Seven months from first commit to <em>release candidate.</em></h1>
-        <p class="lede">How a programming language compiler went from a TypeScript prototype to a modularized Rust system with GPU codegen, autograd, and multi-locale diagnostics &mdash; and the five pivots that shaped the path.</p>
+        <h1>Faber and the <em>Radix compiler.</em></h1>
+        <p class="lede">What Faber is today, then the seven-month history: a TypeScript prototype to a modularized Rust compiler, GPU codegen, and the five pivots that shaped the path.</p>
       </div>
     </div>
 
@@ -421,8 +422,9 @@
     <p class="strip-note">Figures as of the 1.0 release candidate, July 2026 &mdash; the arc this retrospective covers. The project kept shipping afterward; see the <a href="#epilogue">epilogue</a> for where it stands now.</p>
 
     <section class="thesis-section">
-      <p>The Radix compiler didn't follow a roadmap. It followed a process: write the goal, bound the work, implement a coherent slice, audit the result separately. The roadmap emerged from that loop &mdash; and the pivots emerged from the audits.</p>
-      <p>What makes this retrospective worth reading isn't the output volume. It's the pattern of deliberate course-correction: five times the project changed direction significantly, and each time the pivot was a response to evidence, not a failure of planning.</p>
+      <p>Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX. It is designed to be written by coding agents and read by humans. Radix is its compiler, with four intermediate representations: HIR, AIR, MIR, and KIR. Optional backends emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. The language is experimental through 1.x; stability begins at 2.0.</p>
+      <p>Documentation: <a href="https://faberlang.org" rel="noopener">faberlang.org</a>. Introductory paper: <a href="https://faberlang.org/papers/00-introducing-faber/" rel="noopener">Paper 00</a>. Compiler and related work: <a href="https://github.com/faberlang" rel="noopener">github.com/faberlang</a>. Workloads and papers: <a href="https://github.com/faberlang/proof" rel="noopener">faberlang/proof</a>.</p>
+      <p>The July 2026 history below is the path that produced that compiler. Radix didn't follow a roadmap. It followed a process: write the goal, bound the work, implement a coherent slice, audit the result separately. The roadmap emerged from that loop &mdash; and the pivots emerged from the audits. Five times the project changed direction significantly, and each time the pivot was a response to evidence, not a failure of planning.</p>
     </section>
 
     <section class="chart-section">
@@ -449,7 +451,7 @@
         </div>
         <div class="era-content">
           <h2>The multi-target prototype</h2>
-          <p>Faber launched as a TypeScript compiler targeting everything at once: TypeScript, Python, Zig, Rust, C++, and WASM backends, all in the first week. Editor tooling (Prettier, tree-sitter, Zed extension) shipped alongside. The Latin keyword syntax, Unicode operators, and genus/pactum/ordo type system were established immediately.</p>
+          <p>Faber launched as a TypeScript compiler targeting everything at once: TypeScript, Python, Zig, Rust, C++, and WASM backends, all in the first week. Editor tooling (Prettier, tree-sitter, Zed extension) shipped alongside. Keyword syntax, Unicode operators, and the type system were established immediately.</p>
           <p>313 commits in v0.6.0 alone. This was the "prove the concept exists" phase &mdash; breadth over depth, shipped fast to see what the language felt like in practice.</p>
         </div>
         </div>
@@ -468,7 +470,7 @@
             <div class="pivot-label">Pivot 1 &mdash; Bootstrap target</div>
             <p><strong>v0.9.0 (Dec 31):</strong> The bootstrap target changed from Zig to TypeScript. Zig was architecturally cleaner but TypeScript was pragmatically faster for self-hosting velocity. The decision prioritized learning speed over target elegance &mdash; a pattern that would repeat.</p>
           </div>
-          <p>Latin morphology was introduced in v0.14.0, beginning the long arc of linguistic precision that would define the project.</p>
+          <p>Reader-locale packs were introduced in v0.14.0, beginning the long arc of making the same program readable in more than one human language.</p>
         </div>
         </div>
       </article>
@@ -618,7 +620,7 @@
             <div class="pivot-label">Pivot 5 &mdash; GPU and multi-target promotion</div>
             <p><strong>v0.66.0&ndash;v0.70.0 (Jul 1&ndash;9):</strong> The compiler became a real multi-target system. GPU kernel emission for WGSL, Metal, and LLVM. TLA+ verification infrastructure. All 5 MIR emit targets promoted from probe to supported. v0.66.0 alone spanned 818 commits. This was the moment the compiler stopped being a single-target tool and became a platform.</p>
           </div>
-          <p>Reader-locale diagnostics arrived (v0.68.0) &mdash; the compiler rendering errors in Thai, Vietnamese, Chinese, Hindi, Arabic, and Latin. The code-first diagnostic identity system made this tractable: stable codes, not human-readable messages, are the primary identifier.</p>
+          <p>Reader-locale diagnostics arrived (v0.68.0) &mdash; the compiler rendering errors in Thai, Vietnamese, Chinese, Hindi, Arabic, and other reader locales. The code-first diagnostic identity system made this tractable: stable codes, not human-readable messages, are the primary identifier.</p>
           <p>The workspace was aggressively reorganized: ~39,000 lines extracted to sibling repositories. The compiler shed weight as it gained capability.</p>
         </div>
         </div>
@@ -660,8 +662,8 @@
           <p>When old syntax or systems are superseded, they're removed, not deprecated. No backwards-compatibility shims. The codebase stays in one present tense.</p>
         </div>
         <div class="pattern-cell">
-          <h3>Latin morphological convergence</h3>
-          <p>Every release refines the Latin naming. Keywords, types, stdlib methods, diagnostics &mdash; all converge on morphologically correct Latin.</p>
+          <h3>Reader-locale convergence</h3>
+          <p>Every release refines how keywords, types, stdlib methods, and diagnostics render for human readers. Locale packs compile to the same program.</p>
         </div>
         <div class="pattern-cell">
           <h3>Workspace extraction arc</h3>
@@ -677,19 +679,19 @@
     </section>
 
     <section class="closing-section" id="epilogue">
-      <span class="label">Epilogue &middot; measured September 30, 2026</span>
+      <span class="label">Epilogue</span>
       <h2>The arc didn't stop at the RC.</h2>
-      <p>The five-pivot story above retains its July release-candidate snapshot. The current public Faber release is <strong>1.16</strong>. Source size and test inventories go stale quickly; the inspectable facts are the process, the pivots, and the 247,791-line TypeScript deletion that the tests survived. <a href="/research/2026-09-30-stats.md">Measurement notes</a>.</p>
+      <p>The five-pivot story above retains its July release-candidate snapshot. Source size and test inventories go stale quickly; the inspectable facts are the process, the pivots, and the 247,791-line TypeScript deletion that the tests survived. Current language status and install paths live at <a href="https://faberlang.org" rel="noopener">faberlang.org</a>.</p>
     </section>
 
     <div class="inscription">
-      <div class="txt">Faber is a statically typed language for coding agents. Documentation: faberlang.dev.</div>
+      <div class="txt">Faber is a statically typed language for systems and GPU code. Documentation: faberlang.org.</div>
     </div>
   </main>
 
   <footer>
     <div class="stylobate">
-      <span>Ian Zepp &middot; ianzepp.dev</span>
+      <span>Ian Zepp &middot; ianzepp.dev &middot; <a href="https://faberlang.org" rel="noopener">Faber</a></span>
       <span><a href="/">Back to main &uarr;</a></span>
     </div>
   </footer>

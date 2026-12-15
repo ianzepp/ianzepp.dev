@@ -11,13 +11,13 @@ Autobiography / selected works / 1996—present
 
 Principal engineer and software architect.
 
-I am Ian Zepp. Principal and staff engineer, software architect. I build AI agent infrastructure, compilers, and multi-tenant platforms, and I have led engineering organizations. This page is the long career narrative, the case studies, and the graded evidence.
+I am Ian Zepp. Principal and staff engineer, software architect. I build AI agent infrastructure, compilers, and multi-tenant platforms, and I have led engineering organizations. I am currently building Faber, a statically typed language for systems and GPU code. This page is the long career narrative, the case studies, and the graded evidence.
 
 ## What this is
 
 Seven case studies spanning 1999 to 2026. A seven-act career from the Marine Corps through real estate, enterprise platforms, founder exits, and full-time independent R&D. An evidence ledger graded A/B/C. The case studies, career narrative, and evidence ledger are on this page.
 
-Currently building in Rust.
+Currently building Faber.
 
 ## The thesis · 1996—present
 
@@ -44,9 +44,11 @@ The sections below hold the proof: seven case studies with dated metrics, six re
 
 A Rust runtime for multiple tenants, built around trusted identity, durable tasks, bounded dispatch from sensors to rooms, and hives that operators can create and dissolve.
 
-### Radix compiler — roadmap retrospective
+### Faber and the Radix compiler
 
-Seven months from a TypeScript prototype to a modularized Rust compiler with GPU codegen, autograd, and multi-locale diagnostics. Five major pivots, and the process that produced them. Current public release is 1.16. The TypeScript-to-Rust rewrite deleted 247,791 lines with no loss of test coverage.
+Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX. It is designed to be written by coding agents and read by humans. Radix is its compiler (HIR, AIR, MIR, KIR). Optional backends emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. Experimental through 1.x; stability begins at 2.0. Documentation: https://faberlang.org. Paper 00: https://faberlang.org/papers/00-introducing-faber/. Proof: https://github.com/faberlang/proof.
+
+The case study covers seven months from a TypeScript prototype to a modularized Rust compiler with GPU codegen, autograd, and multi-locale diagnostics. Five major pivots, and the process that produced them. The TypeScript-to-Rust rewrite deleted 247,791 lines with no loss of test coverage.
 
 ### Monk OS Kernel — the agent needed an operating system
 
@@ -62,7 +64,7 @@ A real-time collaborative whiteboard built entirely in Rust — Axum and Postgre
 
 ### The Substrate — evidence and coordination for agent fleets
 
-Cassio and Vivarium: the infrastructure you build around agents to make them sustainable. Cassio normalizes session transcripts from multiple coding tools. Vivarium coordinates agent roles over mailspaces. Two tools, one closed loop.
+Cassio and Vivi: the infrastructure you build around agents to make them sustainable. Cassio normalizes session transcripts from multiple coding tools. Vivi is three sibling repositories that dispatch agentic engineering jobs across a cluster. Two tools, one closed loop.
 
 ### The First Protocols — Kmap and GnutellaLib, 1999–2000
 
@@ -74,7 +76,7 @@ Six main lines of work.
 
 ### Faber / Radix
 
-A Latin-derived programming language and Radix, its Rust compiler: one semantic core with multiple locale renderings, HIR/MIR lowering, source emission to Rust, Go, TypeScript, Swift, Python, Haskell, and Faber, plus MIR targets for WebAssembly, LLVM, Metal, and WGSL with staging limitations. Built without prior PL-theory background—chosen because a compiler cannot bluff. Current public release is 1.16.
+A statically typed language for systems and GPU code, designed to be written by coding agents and read by humans. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX. Radix is its compiler (HIR, AIR, MIR, KIR). Optional backends emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. Experimental through 1.x; stability begins at 2.0. Built without prior PL-theory background—chosen because a compiler cannot bluff.
 
 ### Minted Geek Swarm
 
@@ -94,7 +96,7 @@ A multi-tenant backend where the schema is data: model-first APIs, per-tenant is
 
 ### The kernel lineage
 
-A line of experiments in how agents should execute: Abbot’s persistent daemon, Prior’s typed frames and kernel routing, Muninn’s polyglot protocol family, Fleet’s Mind/Head/Hand orchestration—plus Cassio for transcript processing and Vivarium for a local-first project mailspace.
+A line of experiments in how agents should execute: Abbot’s persistent daemon, Prior’s typed frames and kernel routing, Muninn’s polyglot protocol family, Fleet’s Mind/Head/Hand orchestration—plus Cassio for transcript processing and Vivi for cluster dispatch of agentic engineering jobs.
 
 ### Satellites
 
@@ -119,9 +121,11 @@ Charter and audit stay human. Coordination and execution go to agents. In one fl
 
 ## The skill library
 
-Repo-owned skills: /fleet (Mind, Head, and Hand roles on Vivi mailspaces), /campaign · /factory · /delivery, /polish, /housekeeping, /cassio, /mail + Vivi.
+Repo-owned skills: /fleet (Mind, Head, and Hand roles on Vivi), /campaign · /factory · /delivery · /polish (Shipyard), /housekeeping, /cassio, /mail + Vivi.
 
-Vivi is a local-first project mailspace and coordination toolkit for LLM agents: tasks, agent-to-agent mail inside the mailspace, memos, roles, and work graphs in .vivi/, plus the Tugboat, Speedboat, and Pump coordination tools. Pump dispatches jobs across a multi-machine cluster (Docker, SSH, Fly.io, RunPod), with a loopback LLM proxy and credential pools. vivi-mail is email transport, IMAP/SMTP sync, and a local archive. vivi-server is a public rendezvous server for Vivi chat, with rooms backed by real Vivi mailspaces.
+Shipyard: agent skills for the engineering pipeline: idea, goal, campaign, delivery spec, slices, implementation, audit, polish. https://github.com/ianzepp/shipyard
+
+Vivi is three sibling repositories (vivi, vivi-mail, vivi-server). Built distributed dispatch for agentic engineering jobs across a multi-machine cluster.
 
 ## The backstory
 
@@ -211,6 +215,10 @@ Faber/Radix, Swarm, Monk, and related systems. Git histories and transcript arch
 ## Contact
 
 https://github.com/ianzepp
+https://faberlang.org
+https://faberlang.org/papers/00-introducing-faber/
+https://github.com/faberlang
+https://github.com/faberlang/proof
 ian.zepp@gmail.com
 https://ianzepp.dev
 https://ianzepp.dev/hire.html

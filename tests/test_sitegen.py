@@ -45,6 +45,18 @@ class SitegenTests(unittest.TestCase):
                 "isPrivate": False,
                 "defaultBranchRef": {"target": {"history": {"totalCount": 7}}},
             },
+            {
+                "name": "drydock",
+                "description": "do not list on the public site",
+                "isPrivate": False,
+                "defaultBranchRef": {"target": {"history": {"totalCount": 34}}},
+            },
+            {
+                "name": "robonego",
+                "description": "404 for visitors; do not list",
+                "isPrivate": False,
+                "defaultBranchRef": {"target": {"history": {"totalCount": 6}}},
+            },
         ]
 
         rows, sections = rank_repos(repos)
@@ -52,6 +64,8 @@ class SitegenTests(unittest.TestCase):
         self.assertEqual([row["name"] for row in rows], ["alpha", "zeta"])
         self.assertEqual([row["name"] for row in sections["Featured Work"]], ["alpha", "zeta"])
         self.assertNotIn("faber-trials", [row["name"] for row in rows])
+        self.assertNotIn("drydock", [row["name"] for row in rows])
+        self.assertNotIn("robonego", [row["name"] for row in rows])
 
     def test_rendering_escapes_public_data_and_excludes_private_repos(self):
         rows, sections = rank_repos(
@@ -79,6 +93,48 @@ class SitegenTests(unittest.TestCase):
         self.assertNotIn("secret", rendered)
         self.assertNotIn('class="badge-private"', rendered)
         self.assertNotIn("https://github.com/ianzepp/secret", rendered)
+
+    def test_public_descriptions_drop_latin_and_vivarium_promos(self):
+        rows, _ = rank_repos(
+            [
+                {
+                    "name": "tree-sitter-faber",
+                    "description": "Tree-sitter grammar for Faber (Latin programming language)",
+                    "isPrivate": False,
+                    "defaultBranchRef": {"target": {"history": {"totalCount": 9}}},
+                },
+                {
+                    "name": "xpaper",
+                    "description": "Morning newspaper PDF from your X feed — agent skill + Python render CLI (Vivarium-style)",
+                    "isPrivate": False,
+                    "defaultBranchRef": {"target": {"history": {"totalCount": 5}}},
+                },
+            ]
+        )
+
+        by_name = {row["name"]: row["desc"] for row in rows}
+        self.assertEqual(by_name["tree-sitter-faber"], "Tree-sitter grammar for Faber")
+        self.assertNotIn("Latin", by_name["tree-sitter-faber"])
+        self.assertNotIn("Vivarium", by_name["xpaper"])
+        self.assertIn("Morning newspaper PDF", by_name["xpaper"])
+
+    def test_vivi_description_uses_dispatch_wording(self):
+        rows, _ = rank_repos(
+            [
+                {
+                    "name": "vivi",
+                    "description": "Local-first project mailspace for LLM agents",
+                    "isPrivate": False,
+                    "defaultBranchRef": {"target": {"history": {"totalCount": 20}}},
+                }
+            ]
+        )
+
+        self.assertEqual(
+            rows[0]["desc"],
+            "Distributed dispatch for agentic engineering jobs across a multi-machine cluster",
+        )
+        self.assertNotIn("mailspace", rows[0]["desc"])
 
     def test_missing_privacy_metadata_is_excluded_fail_closed(self):
         rows, _ = rank_repos(

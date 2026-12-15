@@ -116,6 +116,46 @@ class PublicationSafetyTests(unittest.TestCase):
             [],
             "every local anchor target must exist",
         )
+        self.assertIn("faber", parser.ids)
+
+    def test_served_copy_drops_stale_private_and_latin_promos(self):
+        forbidden = (
+            "1.16",
+            "Vivarium",
+            "faberlang.dev",
+            "nmap-announcement",
+            "2026-09-30-stats",
+            "Latin-derived",
+            "Latin keyword",
+            "Latin morphology",
+            "Latin programming language",
+            "github.com/ianzepp/gauntlet-week-1",
+            "github.com/ianzepp/abbot\"",
+            "github.com/ianzepp/monk-api\"",
+            "github.com/ianzepp/claude-mailer",
+            "github.com/ianzepp/gauntlet-ghostfolio",
+            "github.com/ianzepp/gauntlet-servicecore",
+            "github.com/ianzepp/gauntlet-skyfi-mcp",
+            "github.com/ianzepp/gauntlet-upstream-ecommerce",
+            "github.com/ianzepp/interface-ai-th1",
+            "github.com/ianzepp/drydock",
+            "github.com/ianzepp/robonego",
+            "github.com/ianzepp/faber-trials",
+        )
+        served = [
+            path
+            for path in self.served_files()
+            if path.suffix in {".html", ".txt", ".xml", ".md"} and path.name != "sitegen.py"
+        ]
+        self.assertFalse(any(path.as_posix() == "research/2026-09-30-stats.md" for path in self.served_files()))
+        for relative in served:
+            text = (ROOT / relative).read_text(encoding="utf-8")
+            for fragment in forbidden:
+                self.assertNotIn(
+                    fragment,
+                    text,
+                    f"{relative} still contains {fragment!r}",
+                )
 
 
 if __name__ == "__main__":

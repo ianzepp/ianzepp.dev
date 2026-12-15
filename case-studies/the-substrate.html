@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Case study: The Substrate — Cassio and Vivarium, the evidence and coordination infrastructure that makes agent fleets sustainable over months.">
+  <meta name="description" content="Case study: The Substrate — Cassio and Vivi, the evidence and coordination infrastructure that makes agent fleets sustainable over months.">
   <meta name="theme-color" content="#14100f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314100f'/%3E%3Crect width='64' height='3' fill='%23c9a24a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ece6da'%3EIZ%3C/text%3E%3C/svg%3E">
   <title>The Substrate &mdash; Ian Zepp</title>
@@ -453,6 +453,7 @@
         <a href="/">Home</a>
         <a href="/case-studies/" class="active" aria-current="location">Work</a>
         <a href="/hire.html">Hire</a>
+        <a href="https://faberlang.org" rel="noopener">Faber</a>
         <a href="/genz.html">Gen Z</a>
       </div>
     </nav>
@@ -463,7 +464,7 @@
       <div class="col">
         <a class="back" href="/case-studies/">&larr; All work</a>
         <h1>The substrate. <em>Evidence and coordination.</em></h1>
-        <p class="lede">Cassio and Vivarium are the infrastructure you build around agents to make them sustainable over months, not minutes. Cassio is the evidence layer &mdash; session transcripts normalized, compacted, and made searchable. Vivarium is the coordination layer &mdash; a local-first project mailspace where agent roles exchange messages and work graphs decide what is ready. Two tools, one operating surface.</p>
+        <p class="lede">Cassio and Vivi are the infrastructure you build around agents to make them sustainable over months, not minutes. Cassio is the evidence layer &mdash; session transcripts normalized, compacted, and made searchable. Vivi is three sibling repositories that dispatch agentic engineering jobs across a cluster. Two tools, one operating surface.</p>
       </div>
     </div>
 
@@ -472,22 +473,22 @@
       <div class="stat-cell"><span class="stat-num">Cassio</span><span class="stat-label">Evidence layer</span></div>
       <div class="stat-cell"><span class="stat-num">Vivi</span><span class="stat-label">Coordination layer</span></div>
       <div class="stat-cell"><span class="stat-num">Thousands</span><span class="stat-label">Archived sessions</span></div>
-      <div class="stat-cell"><span class="stat-num">Mailspaces</span><span class="stat-label">Role routing</span></div>
+      <div class="stat-cell"><span class="stat-num">Cluster</span><span class="stat-label">Job dispatch</span></div>
       <div class="stat-cell"><span class="stat-num">Closed</span><span class="stat-label">Loop</span></div>
     </div>
 
     <!-- THESIS -->
     <section class="prose on-basalt">
       <span class="label section-label">Archive</span>
-      <p>Cassio parses thousands of transcript files from multiple coding tools. Mailspace figures below are a production snapshot, not a live counter. Archive counts do not show how many transcripts were compacted. <a href="/research/2026-09-30-stats.md">Measurement notes</a>.</p>
+      <p>Cassio parses thousands of transcript files from multiple coding tools. Coordination figures below are a production snapshot, not a live counter. Archive counts do not show how many transcripts were compacted.</p>
     </section>
 
     <section class="prose on-basalt">
       <span class="label section-label">The thesis</span>
       <h2>Agents need infrastructure, not just prompts.</h2>
       <p>The visible output of AI-assisted engineering is code. But code is the product of sessions, and sessions produce transcripts, and transcripts accumulate into a corpus that no human can read at scale. Meanwhile, agents that coordinate &mdash; dispatching work, reporting results, auditing output &mdash; need a communication surface that persists across sessions, supports role-based routing, and tracks what happened. Without infrastructure for evidence and coordination, agent fleets are just expensive typing.</p>
-      <p>Cassio and Vivarium solve the two halves of this problem. <strong>Cassio</strong> turns raw session logs from 9 different AI coding tools into a normalized AST, then compacts them through an LLM pipeline into daily, weekly, and monthly intelligence. <strong>Vivarium</strong> is a local-first project mailspace &mdash; tasks, agent-to-agent mail inside the mailspace, memos, roles, and work graphs &mdash; and Vivi dispatches agent jobs across a multi-machine cluster.</p>
-      <p>Together they form the substrate the Mind/Head/Hand fleet architecture runs on. The loop is closed: agents produce sessions, Cassio compacts them into evidence, Vivi's mailspaces route the evidence to the right roles, and those roles dispatch the next round of work.</p>
+      <p>Cassio and Vivi solve the two halves of this problem. <strong>Cassio</strong> turns raw session logs from 9 different AI coding tools into a normalized AST, then compacts them through an LLM pipeline into daily, weekly, and monthly intelligence. <strong>Vivi</strong> is three sibling repositories &mdash; <a href="https://github.com/ianzepp/vivi">vivi</a>, <a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a>, and <a href="https://github.com/ianzepp/vivi-server">vivi-server</a> &mdash; built to dispatch agentic engineering jobs across a multi-machine cluster.</p>
+      <p>Together they form the substrate the Mind/Head/Hand fleet architecture runs on. The loop is closed: agents produce sessions, Cassio compacts them into evidence, Vivi routes work to the right roles, and those roles dispatch the next round of work.</p>
     </section>
 
     <!-- SIDE BY SIDE -->
@@ -496,9 +497,9 @@
       <h2>The evidence layer and the coordination layer.</h2>
       <div class="dual">
         <div class="dual-cell header cassio">Cassio &mdash; evidence</div>
-        <div class="dual-cell header vivi">Vivarium &mdash; coordination</div>
+        <div class="dual-cell header vivi">Vivi &mdash; coordination</div>
         <div class="dual-cell"><span class="d-label">Purpose</span><span class="d-note">Normalize, compact, and search AI session transcripts</span></div>
-        <div class="dual-cell"><span class="d-label">Purpose</span><span class="d-note">Local-first project mailspace: tasks, roles, work graphs</span></div>
+        <div class="dual-cell"><span class="d-label">Purpose</span><span class="d-note">Distributed dispatch of agentic engineering jobs across a cluster</span></div>
         <div class="dual-cell"><span class="d-label">Stack</span><span class="d-val">Rust</span><span class="d-note">single crate</span></div>
         <div class="dual-cell"><span class="d-label">Stack</span><span class="d-val">Rust</span><span class="d-note">main crate + vivi-pty</span></div>
         <div class="dual-cell"><span class="d-label">Commits</span><span class="d-val">112</span><span class="d-note">18 active days &middot; 17 releases</span></div>
@@ -506,7 +507,7 @@
         <div class="dual-cell"><span class="d-label">Tests</span><span class="d-val">266</span><span class="d-note">functions &middot; companion file pattern</span></div>
         <div class="dual-cell"><span class="d-label">Tests</span><span class="d-val">56</span><span class="d-note">companion files &middot; 5.9K test LOC</span></div>
         <div class="dual-cell"><span class="d-label">Core abstraction</span><span class="d-note">Parser &rarr; AST &rarr; Formatter</span></div>
-        <div class="dual-cell"><span class="d-label">Core abstraction</span><span class="d-note">Mailspace &rarr; Roles &rarr; Work graphs</span></div>
+        <div class="dual-cell"><span class="d-label">Core abstraction</span><span class="d-note">Dispatch &rarr; Roles &rarr; Work graphs</span></div>
       </div>
     </section>
 
@@ -564,10 +565,10 @@
 
     <!-- VIVARIUM -->
     <section class="prose on-basalt">
-      <span class="label section-label">Vivarium &middot; the coordination layer</span>
-      <h2>A local-first project mailspace.</h2>
-      <p>Vivarium &mdash; named after Cassiodorus's 6th-century monastery for preserving written works &mdash; is a local-first project mailspace and coordination toolkit for LLM agents. Each project gets tasks, agent-to-agent mail inside the mailspace, memos, roles, and work graphs in <code>.vivi/</code>, plus the Tugboat, Speedboat, and Pump coordination tools. Pump dispatches jobs across a multi-machine cluster to pools on Docker, SSH, Fly.io, and RunPod, with a loopback LLM proxy and credential pools.</p>
-      <p>The family is three public repos. <a href="https://github.com/ianzepp/vivi">vivi</a> is the mailspace and cluster dispatcher. <a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a> is email transport, IMAP/SMTP sync, and a local archive. <a href="https://github.com/ianzepp/vivi-server">vivi-server</a> is a public rendezvous server for Vivi chat, with rooms backed by real Vivi mailspaces. A companion binary <code>vivi-pty</code> provides a project-scoped PTY runtime for Fleet agent processes via Unix sockets.</p>
+      <span class="label section-label">Vivi &middot; the coordination layer</span>
+      <h2>Distributed dispatch across a cluster.</h2>
+      <p>Built distributed dispatch for agentic engineering jobs across a multi-machine cluster. Vivi is three sibling repositories. Roles and work graphs decide what is ready; dispatch sends the work out.</p>
+      <p>The family is three public repos. <a href="https://github.com/ianzepp/vivi">vivi</a> is cluster dispatch. <a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a> is email transport, IMAP/SMTP sync, and a local archive. <a href="https://github.com/ianzepp/vivi-server">vivi-server</a> is a public rendezvous server for Vivi chat. A companion binary <code>vivi-pty</code> provides a project-scoped PTY runtime for Fleet agent processes via Unix sockets.</p>
       <div class="callout design">
         <div class="callout-label">Authority split</div>
         <p>Vivi decides <strong>what work is ready</strong> (topology, readiness frontier, role capacity). Mind decides <strong>who does it</strong> (dispatch). Fleet <strong>executes</strong> (process management). Three systems, three responsibilities. Vivi never spawns an agent. Mind never computes readiness. The boundaries are load-bearing.</p>
@@ -577,8 +578,8 @@
     <!-- LIVE DATA -->
     <section class="prose on-deep">
       <span class="label section-label">The live data</span>
-      <h2>Two mailspaces, months of coordination.</h2>
-      <p>Two Vivi mailspaces &mdash; Faberlang (the compiler project) and Mintedgeek (the agent runtime) &mdash; have been running as production coordination surfaces, not test fixtures. Mintedgeek has been quieter; Faberlang carries the load.</p>
+      <h2>Two production surfaces, months of coordination.</h2>
+      <p>Two Vivi deployments &mdash; Faberlang (the compiler project) and Mintedgeek (the agent runtime) &mdash; have been running as production coordination surfaces, not test fixtures. Mintedgeek has been quieter; Faberlang carries the load.</p>
       <div class="dual">
         <div class="dual-cell header cassio">Faberlang</div>
         <div class="dual-cell header vivi">Mintedgeek</div>
@@ -600,7 +601,7 @@
     <section class="prose on-basalt">
       <span class="label section-label">The role topology</span>
       <h2>Mind is the hub. Everything routes through it.</h2>
-      <p>The Faberlang mailspace runs dozens of agent identities organized in the Mind/Head/Hand hierarchy. Mind is the dispatch nexus &mdash; the highest-traffic node in every message flow. Heads (CTO, CEO, CPO, CSO, CXO, CMO) own domain judgment. Hands execute. Specialists (hunters, auditors, planners, reviewer, strategist, purity, correctness) handle specific cross-cutting concerns.</p>
+      <p>The Faberlang deployment runs dozens of agent identities organized in the Mind/Head/Hand hierarchy. Mind is the dispatch nexus &mdash; the highest-traffic node in every message flow. Heads (CTO, CEO, CPO, CSO, CXO, CMO) own domain judgment. Hands execute. Specialists (hunters, auditors, planners, reviewer, strategist, purity, correctness) handle specific cross-cutting concerns.</p>
       <div class="role-grid">
         <span class="role-tag mind">mind</span>
         <span class="role-tag head">head-cto</span>
@@ -664,7 +665,7 @@
     <section class="prose on-deep">
       <span class="label section-label">Work graphs</span>
       <h2>Mermaid in. Ready frontier out.</h2>
-      <p>Vivarium imports work graphs from Mermaid flowcharts &mdash; the same format you'd use to document a process diagram. But these aren't documentation. They're executable: each node is a work item with a state (<code>open</code>, <code>active</code>, <code>done</code>). Edges encode dependencies. The ready frontier is the set of nodes whose dependencies are all <code>done</code> &mdash; the work that is eligible right now.</p>
+      <p>Vivi imports work graphs from Mermaid flowcharts &mdash; the same format you'd use to document a process diagram. But these aren't documentation. They're executable: each node is a work item with a state (<code>open</code>, <code>active</code>, <code>done</code>). Edges encode dependencies. The ready frontier is the set of nodes whose dependencies are all <code>done</code> &mdash; the work that is eligible right now.</p>
       <p>The Faberlang workspace has two live graphs: <strong>rivus-campaign</strong> and <strong>rivus-v2</strong>, with 48 nodes, 45 edges, and 20 active attempts. Nodes follow a phased pattern &mdash; <code>P0 Bootstrap</code>, <code>P1 Spine</code>, <code>P2 Semantic</code> &mdash; with each phase containing Admit, Goal-Audit, Forge, Check, Delivery, and Delivery-Audit steps. This is the factory pattern expressed as a graph: the phases are the pipeline, and the readiness frontier is the scheduling discipline.</p>
       <div class="callout arch">
         <div class="callout-label">Vivi decides readiness, not dispatch</div>
@@ -676,10 +677,10 @@
     <section class="prose on-basalt">
       <span class="label section-label">Shared DNA</span>
       <h2>The same engineering discipline, twice.</h2>
-      <p>Cassio and Vivarium share more than a use case. They share an engineering culture:</p>
-      <p><strong>Hygiene ratchets.</strong> Both projects enforce code quality via compile-time test suites that scan production source. Cassio caps <code>.unwrap()</code> at 11 calls and bans <code>panic!()</code>, <code>todo!()</code>, and inline test modules. Vivarium sets per-file line limits (1,000), per-function limits (60 lines), total LOC budgets, and the same inline-test ban. The budgets can only decrease &mdash; a ratchet that tightens as the code matures.</p>
+      <p>Cassio and Vivi share more than a use case. They share an engineering culture:</p>
+      <p><strong>Hygiene ratchets.</strong> Both projects enforce code quality via compile-time test suites that scan production source. Cassio caps <code>.unwrap()</code> at 11 calls and bans <code>panic!()</code>, <code>todo!()</code>, and inline test modules. Vivi sets per-file line limits (1,000), per-function limits (60 lines), total LOC budgets, and the same inline-test ban. The budgets can only decrease &mdash; a ratchet that tightens as the code matures.</p>
       <p><strong>Companion test files.</strong> Both projects ban <code>#[cfg(test)]</code> modules inside production files. Every module gets its own <code>*_test.rs</code> companion file. This isn't convention &mdash; it's enforced by a test that fails the build if violated. The separation means production files contain zero test infrastructure.</p>
-      <p><strong>Burst development.</strong> Cassio and Vivarium were both built in concentrated, deep sessions with long pauses between bursts &mdash; not spread-out daily commits.</p>
+      <p><strong>Burst development.</strong> Cassio and Vivi were both built in concentrated, deep sessions with long pauses between bursts &mdash; not spread-out daily commits.</p>
       <p><strong>Parser-AST architecture.</strong> Cassio normalizes 10 AI tool formats into a shared Session AST. vivi-mail normalizes IMAP/SMTP transport into a local archive. Different domains, same structural pattern: heterogeneous inputs normalized through a trait-based parser layer into a unified representation that downstream systems consume without knowing the source.</p>
     </section>
 
@@ -697,7 +698,7 @@
       </div>
       <div class="era-content">
         <h2>Cassio: MVP in a day</h2>
-        <p>Initial commit through v0.3.0 in a single day: config system, session-log parser, Markdown formatter, a first test suite, GitHub Actions release workflow, and a curl-pipe-bash installer. The same day, Vivarium was scaffolded, then went dormant for weeks.</p>
+        <p>Initial commit through v0.3.0 in a single day: config system, session-log parser, Markdown formatter, a first test suite, GitHub Actions release workflow, and a curl-pipe-bash installer. The same day, Vivi was scaffolded, then went dormant for weeks.</p>
       </div>
       </div>
     </article>
@@ -710,7 +711,7 @@
       </div>
       <div class="era-content">
         <h2>Cassio grows parsers</h2>
-        <p>Claude Desktop support, pricing module, Codex parser, OpenCode parser, Hermes parser (SQLite-backed). By April: 6 AI tools supported, semantic search with bundled Nomic embeddings, daily/weekly/monthly compaction pipeline across 5 LLM providers (ollama, Claude CLI, Codex CLI, OpenRouter, OpenAI-compatible). Vivarium remains dormant.</p>
+        <p>Claude Desktop support, pricing module, Codex parser, OpenCode parser, Hermes parser (SQLite-backed). By April: 6 AI tools supported, semantic search with bundled Nomic embeddings, daily/weekly/monthly compaction pipeline across 5 LLM providers (ollama, Claude CLI, Codex CLI, OpenRouter, OpenAI-compatible). Vivi remains dormant.</p>
       </div>
       </div>
     </article>
@@ -722,8 +723,8 @@
         <span class="era-detail">Vivi: July burst</span>
       </div>
       <div class="era-content">
-        <h2>Vivarium explodes</h2>
-        <p>58 commits on May 2 alone &mdash; a pivot day that rewrote Vivarium from prototype to phased implementation. Mailspace event system and role management, plus email transport work that now lives in vivi-mail (IMAP/SMTP sync and a local archive). By month end: v5.x with the core coordination surface operational. Cassio adds pi and Kimi Code parsers in the same month.</p>
+        <h2>Vivi explodes</h2>
+        <p>58 commits on May 2 alone &mdash; a pivot day that rewrote Vivi from prototype to phased implementation. Event system and role management, plus email transport work that now lives in vivi-mail (IMAP/SMTP sync and a local archive). By month end: v5.x with the core coordination surface operational. Cassio adds pi and Kimi Code parsers in the same month.</p>
       </div>
       </div>
     </article>
@@ -736,7 +737,7 @@
       </div>
       <div class="era-content">
         <h2>Convergence</h2>
-        <p>Cassio's June polish pass adds Grok and Cursor parsers, plus a full codebase audit. Vivarium's July burst adds work graphs with Mermaid import, board views, cross-role tracing, role scheduling, capacity management, and the vivi-pty companion binary. Both tools reach production use in the Faberlang and Mintedgeek workspaces simultaneously.</p>
+        <p>Cassio's June polish pass adds Grok and Cursor parsers, plus a full codebase audit. Vivi's July burst adds work graphs with Mermaid import, board views, cross-role tracing, role scheduling, capacity management, and the vivi-pty companion binary. Both tools reach production use in the Faberlang and Mintedgeek workspaces simultaneously.</p>
       </div>
       </div>
     </article>
@@ -745,7 +746,7 @@
     <section class="prose on-basalt">
       <span class="label section-label">The closed loop</span>
       <h2>The infrastructure feeds itself.</h2>
-      <p>The loop is literal, not metaphorical. Agents produce coding sessions. Cassio discovers those sessions automatically (it knows where every supported tool stores its logs), normalizes them into AST, formats them as Markdown transcripts, and compacts them into daily intelligence. That intelligence enters Vivi's mailspaces. Mind reads the evidence. Mind dispatches work to Hands via the mailspace. Hands produce sessions. Cassio processes them.</p>
+      <p>The loop is literal, not metaphorical. Agents produce coding sessions. Cassio discovers those sessions automatically (it knows where every supported tool stores its logs), normalizes them into AST, formats them as Markdown transcripts, and compacts them into daily intelligence. That intelligence enters Vivi. Mind reads the evidence. Mind dispatches work to Hands. Hands produce sessions. Cassio processes them.</p>
       <p>The transcript corpus and the coordination events aren't parallel facts. They're the same loop at two measurement points &mdash; one upstream (what happened), one downstream (what to do next). The infrastructure is the loop.</p>
       <div class="pull">The substrate doesn't do the work. It makes the work <em>legible</em> &mdash; to the human who audits it and to the agents who continue it.</div>
     </section>
@@ -760,8 +761,8 @@
           <p>Thousands of transcripts are useless without compaction. Cassio turns volume into intelligence: session → daily → weekly → monthly. Each tier is a different question answered at a different timescale.</p>
         </div>
         <div class="pattern-cell">
-          <h3>Mailspace plus email transport</h3>
-          <p>Vivi's mail is agent-to-agent messages inside the project mailspace &mdash; tasks, memos, roles, work graphs. vivi-mail is email transport, IMAP/SMTP sync, and a local archive.</p>
+          <h3>Dispatch plus email transport</h3>
+          <p>Vivi dispatches agentic engineering jobs across a cluster. <a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a> is email transport, IMAP/SMTP sync, and a local archive.</p>
         </div>
         <div class="pattern-cell">
           <h3>Ratchets over rules</h3>
@@ -777,14 +778,14 @@
         </div>
         <div class="pattern-cell">
           <h3>Build the loop, not the tool</h3>
-          <p>Neither Cassio nor Vivarium does the actual engineering. They make the engineering process observable and coordinable. The value is in the loop they form together, not in either tool alone.</p>
+          <p>Neither Cassio nor Vivi does the actual engineering. They make the engineering process observable and coordinable. The value is in the loop they form together, not in either tool alone.</p>
         </div>
       </div>
     </section>
 
     <!-- CLOSING -->
     <section class="prose on-basalt">
-      <p><strong>The substrate is the least visible part of the system and the part that makes everything else possible.</strong> Without Cassio, the session archive is write-only &mdash; evidence that exists but can't be used. Without Vivarium, agent roles have no coordination surface &mdash; they produce work but can't route it, track it, or decide what's ready. Together they close the loop: evidence feeds coordination, coordination produces sessions, sessions become evidence.</p>
+      <p><strong>The substrate is the least visible part of the system and the part that makes everything else possible.</strong> Without Cassio, the session archive is write-only &mdash; evidence that exists but can't be used. Without Vivi, agent roles have no coordination surface &mdash; they produce work but can't route it, track it, or decide what's ready. Together they close the loop: evidence feeds coordination, coordination produces sessions, sessions become evidence.</p>
       <p>This is the infrastructure you build when you're serious about running agents over months, not minutes. It's not glamorous. It doesn't have a demo. What it has is months of coordination across two workspaces, a Markdown transcript corpus compacted into navigable intelligence, and a readiness frontier that runs in production today. The substrate does its job by being invisible.</p>
     </section>
 
@@ -795,7 +796,7 @@
 
   <footer>
     <div class="stylobate">
-      <span>Ian Zepp &middot; ianzepp.dev</span>
+      <span>Ian Zepp &middot; ianzepp.dev &middot; <a href="https://faberlang.org" rel="noopener">Faber</a></span>
       <span><a href="/">Back to main &uarr;</a></span>
     </div>
   </footer>
