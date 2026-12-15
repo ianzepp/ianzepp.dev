@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hire Ian Zepp. Principal and staff engineer, software architect, AI agent infrastructure and developer tools. Fractional technical leadership, hands-on principal engineering, and full-time roles. Resume PDF and email on this page.">
+  <meta name="description" content="Hire Ian Zepp. Principal and staff engineer, software architect. Currently building Faber (faberlang.org). AI agent infrastructure and developer tools. Fractional technical leadership, hands-on principal engineering, and full-time roles. Resume PDF and email on this page.">
   <meta name="theme-color" content="#14100f">
   <meta property="og:title" content="Hire Ian Zepp">
   <meta property="og:description" content="Principal and staff engineer, software architect. AI agent infrastructure and developer tools. Asheville, NC. Open to Austin onsite or remote.">
@@ -29,7 +29,7 @@
       "sameAs": [
         "https://github.com/ianzepp",
         "https://www.linkedin.com/in/ianzepp",
-        "https://faberlang.dev"
+        "https://faberlang.org"
       ]
     }
   </script>
@@ -362,6 +362,7 @@
         <a href="/">Home</a>
         <a href="/case-studies/">Work</a>
         <a href="/hire.html" class="active" aria-current="page">Hire</a>
+        <a href="https://faberlang.org" rel="noopener">Faber</a>
         <a href="/genz.html">Gen Z</a>
       </div>
     </nav>
@@ -407,10 +408,10 @@
       <p>Since August 2025, building full time in Rust, Go, and TypeScript. Left the industry in 2021 and returned to full-time engineering in August 2025. Daily practice with coding agents (Claude Code, Codex, and self-built harnesses). Planning, implementation, and audit are separate roles; each audit is run independently by two models from different families plus a synthesizer.</p>
 
       <h3 class="role">Faber and Radix</h3>
-      <p>Designed Faber, a statically typed language for coding agents and human authors, and built Radix, its Rust compiler: parser, type system, HIR and MIR lowering, and code generation from Rust, TypeScript, Go, and Swift to LLVM IR, Cranelift, WebAssembly, and WGSL, with a public documentation site at <a href="https://faberlang.dev" rel="noopener">faberlang.dev</a>. GPU kernel generation: <code>@kernel</code> functions lower to Metal and CUDA (via LLVM) and launch on real GPUs, with fail-closed device execution. In progress, not released: multi-GPU and cluster kernel execution.</p>
+      <p>Designed Faber, a statically typed language for systems and GPU code, written by coding agents and read by humans, and built Radix, its compiler. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX. Radix uses four intermediate representations (HIR, AIR, MIR, KIR). Optional backends emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. Experimental through 1.x; language stability begins at 2.0. Documentation: <a href="https://faberlang.org" rel="noopener">faberlang.org</a>. Introductory paper: <a href="https://faberlang.org/papers/00-introducing-faber/" rel="noopener">Paper 00</a>. Organization: <a href="https://github.com/faberlang" rel="noopener">github.com/faberlang</a>.</p>
 
       <h3 class="role">Vivi</h3>
-      <p>A local-first project mailspace and coordination toolkit for LLM agents: tasks, agent-to-agent mail inside the mailspace, memos, roles, and work graphs in <code>.vivi/</code>, plus the Tugboat, Speedboat, and Pump coordination tools. Pump dispatches agent jobs across a multi-machine cluster to role-based worker pools on local Git worktrees, Docker, SSH hosts, Fly.io, and RunPod GPU machines. A loopback LLM proxy routes OpenAI- and Anthropic-style APIs to multiple providers and local llama.cpp servers, with credential pools, token refresh, and dead-credential detection. <a href="https://github.com/ianzepp/vivi-mail" rel="noopener">vivi-mail</a> is email transport, IMAP/SMTP sync, and a local archive. <a href="https://github.com/ianzepp/vivi-server" rel="noopener">vivi-server</a> is a public rendezvous server for Vivi chat, with rooms backed by real Vivi mailspaces. Open source: <a href="https://github.com/ianzepp/vivi" rel="noopener">github.com/ianzepp/vivi</a>.</p>
+      <p>Three sibling repositories: <a href="https://github.com/ianzepp/vivi" rel="noopener">vivi</a>, <a href="https://github.com/ianzepp/vivi-mail" rel="noopener">vivi-mail</a>, and <a href="https://github.com/ianzepp/vivi-server" rel="noopener">vivi-server</a>. Built distributed dispatch for agentic engineering jobs across a multi-machine cluster.</p>
 
       <h3 class="role">Evals</h3>
       <p>Behavioral red-team evals of model responses to framing shifts, invented authority, and coercion on current models, with pre-registered predictions and a grading stack validated against hand-labeled gold. Faber learnability trials with n-shot matrices and executable grading. Local GGUF inference autotuning on llama.cpp.</p>
@@ -628,7 +629,7 @@
 
   <footer>
     <div class="stylobate">
-      <span>Ian Zepp &middot; ianzepp.dev &middot; <a href="mailto:ian.zepp@gmail.com">ian.zepp@gmail.com</a></span>
+      <span>Ian Zepp &middot; ianzepp.dev &middot; <a href="https://faberlang.org" rel="noopener">Faber</a> &middot; <a href="mailto:ian.zepp@gmail.com">ian.zepp@gmail.com</a></span>
       <span><a href="/">Back to main &uarr;</a></span>
     </div>
   </footer>

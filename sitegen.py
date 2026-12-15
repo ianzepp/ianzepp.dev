@@ -15,6 +15,11 @@ from typing import Any
 
 
 OWNER = "ianzepp"
+DESC_OVERRIDE = {
+    "vivi": "Distributed dispatch for agentic engineering jobs across a multi-machine cluster",
+    "vivi-server": "Public rendezvous server for Vivi chat",
+}
+
 SKIP = {
     "archived-projects",
     "personal",
@@ -23,6 +28,8 @@ SKIP = {
     "homebrew-tap",
     "0-prework-assignment",
     "faber-trials",
+    "drydock",
+    "robonego",
 }
 BEGIN_MARKER = "<!-- BEGIN GENERATED PROJECTS -->"
 END_MARKER = "<!-- END GENERATED PROJECTS -->"
@@ -117,6 +124,7 @@ def rank_repos(repos: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[
         description = repo.get("description") or name
         if not isinstance(description, str):
             raise ValueError(f"repository {name!r} has an invalid description")
+        description = DESC_OVERRIDE.get(name, _public_description(description))
 
         rows.append(
             {
@@ -148,6 +156,16 @@ def rank_repos(repos: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[
             sections["Other"].append(row)
 
     return rows, sections
+
+
+def _public_description(description: str) -> str:
+    """Drop promotional phrasing GitHub still carries that this site must not repeat."""
+
+    cleaned = description.replace(" (Latin programming language)", "")
+    cleaned = cleaned.replace(" (Vivarium-style)", "")
+    cleaned = cleaned.replace("Vivarium-style", "")
+    cleaned = cleaned.strip(" —-\t")
+    return cleaned or description
 
 
 def render_project(row: dict[str, Any], compact: bool) -> str:

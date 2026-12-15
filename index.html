@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ian Zepp. Principal and staff engineer, software architect. AI agent infrastructure, compilers, and multi-tenant platforms. Case studies, career narrative, and graded evidence.">
+  <meta name="description" content="Ian Zepp. Principal and staff engineer, software architect. Currently building Faber, a statically typed language for systems and GPU code. AI agent infrastructure, compilers, and multi-tenant platforms. Documentation at faberlang.org.">
   <meta name="theme-color" content="#14100f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314100f'/%3E%3Crect width='64' height='3' fill='%23c9a24a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ece6da'%3EIZ%3C/text%3E%3C/svg%3E">
   <title>Ian Zepp. Principal engineer and software architect</title>
@@ -15,9 +15,9 @@
       "url": "https://ianzepp.dev/",
       "email": "mailto:ian.zepp@gmail.com",
       "jobTitle": "Principal / Staff Engineer, Software Architect",
-      "description": "Principal engineer and software architect who builds AI agent infrastructure, compilers, and multi-tenant platforms, and who has led engineering organizations.",
-      "sameAs": ["https://github.com/ianzepp", "https://www.linkedin.com/in/ianzepp", "https://www.faberlang.dev"],
-      "knowsAbout": ["Rust", "Go", "TypeScript", "compiler construction", "agent runtimes", "multi-tenant platforms", "LLM evaluation", "MCP security"]
+      "description": "Principal engineer and software architect who builds Faber, a statically typed language for systems and GPU code, plus AI agent infrastructure, compilers, and multi-tenant platforms.",
+      "sameAs": ["https://github.com/ianzepp", "https://www.linkedin.com/in/ianzepp", "https://faberlang.org"],
+      "knowsAbout": ["Faber", "Rust", "Go", "TypeScript", "compiler construction", "GPU compilers", "agent runtimes", "multi-tenant platforms", "LLM evaluation", "MCP security"]
     }
   </script>
   <style>
@@ -168,6 +168,29 @@
     .hero .tablet .aside { color: var(--marmor-dim); font-size: 13.5px; margin: 16px 0 26px; max-width: 44ch; }
     .status { display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
     .status .sq { width: 9px; height: 9px; background: var(--gilt); flex: none; }
+    .hero .btns { margin-top: 22px; }
+    .hero .tablet .btn.fill { background: var(--marmor); color: var(--basalt); }
+    .hero .tablet .btn.fill:hover { background: var(--gilt); color: var(--basalt); }
+    .hero .tablet .btn.out { border: 2px solid var(--gilt-deep); color: var(--marmor); }
+    .hero .tablet .btn.out:hover { border-color: var(--gilt); color: var(--gilt); }
+
+    .faber-now {
+      background: var(--basalt-deep);
+      padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .faber-now h2 {
+      font-family: var(--inscr); font-weight: 900;
+      font-size: clamp(22px, 2.4vw, 34px); line-height: 1.2;
+      letter-spacing: .04em; color: var(--marmor);
+      margin: 12px 0 16px;
+    }
+    .faber-now p { color: var(--marmor-dim); max-width: 68ch; margin: 0 0 14px; }
+    .faber-now .faber-facts { color: var(--marmor); }
+    .faber-now .btns { margin-top: 8px; }
 
     /* ---------- thesis ---------- */
     .thesis-body { padding: 0 clamp(24px, 4vw, 56px); background: var(--basalt); }
@@ -430,6 +453,7 @@
       .hero { grid-template-columns: 1fr; }
       .hero .tablet { border-left: none; border-top: 2px solid var(--gilt-deep); }
       .hero .porph { justify-content: flex-start; }
+      .faber-now { grid-template-columns: 1fr; }
       .inlay { grid-template-columns: repeat(2, 1fr); }
       .stratum { grid-template-columns: 1fr; gap: 12px; }
       .evidence-grid, .foundation, .roles-2col { grid-template-columns: 1fr; }
@@ -532,6 +556,7 @@
         <a href="/" class="active" aria-current="page">Home</a>
         <a href="/case-studies/">Work</a>
         <a href="/hire.html">Hire</a>
+        <a href="https://faberlang.org" rel="noopener">Faber</a>
         <a href="/genz.html">Gen Z</a>
       </div>
     </nav>
@@ -539,6 +564,7 @@
       <details>
         <summary>On this page</summary>
         <nav class="page-map-links" aria-label="Homepage sections">
+          <a href="#faber">Faber</a>
           <a href="#research">Research</a>
           <a href="#case-studies">Case studies</a>
           <a href="#programs">Programs</a>
@@ -558,7 +584,7 @@
         <div class="inner">
           <span class="label">Autobiography / selected works / 1996—present</span>
           <h1>Principal engineer and <em>software architect.</em></h1>
-          <p class="lede">I am Ian Zepp. Principal and staff engineer, software architect. I build AI agent infrastructure, compilers, and multi-tenant platforms, and I have led engineering organizations. This page is the long career narrative, the case studies, and the graded evidence.</p>
+          <p class="lede">I am Ian Zepp. Principal and staff engineer, software architect. I build AI agent infrastructure, compilers, and multi-tenant platforms, and I have led engineering organizations. I am currently building Faber, a statically typed language for systems and GPU code. This page is the long career narrative, the case studies, and the graded evidence.</p>
           <div class="scroll-note">Scroll to begin ↓</div>
         </div>
       </div>
@@ -566,8 +592,30 @@
         <div class="inner">
           <span class="label">What this is</span>
           <p class="aside">Seven case studies spanning 1999 to 2026. A seven-act career from the Marine Corps through real estate, enterprise platforms, founder exits, and full-time independent R&amp;D. An evidence ledger graded A/B/C. The case studies, career narrative, and evidence ledger are on this page.</p>
-          <div class="status"><span class="sq" aria-hidden="true"></span>Currently building in Rust</div>
+          <div class="status"><span class="sq" aria-hidden="true"></span>Currently building Faber</div>
+          <div class="btns">
+            <a class="btn fill" href="/hire.html">Hire</a>
+            <a class="btn out" href="/cv/Ian-Zepp-Resume.pdf">Resume</a>
+            <a class="btn out" href="https://faberlang.org" rel="noopener">Faber</a>
+            <a class="btn out" href="https://faberlang.org/papers/00-introducing-faber/" rel="noopener">Paper 00</a>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="course faber-now" id="faber" aria-labelledby="faber-title">
+      <div>
+        <span class="label">Current work</span>
+        <h2 id="faber-title">Faber.</h2>
+        <div class="btns">
+          <a class="btn fill" href="https://faberlang.org" rel="noopener">faberlang.org ↗</a>
+          <a class="btn out" href="https://faberlang.org/papers/00-introducing-faber/" rel="noopener">Paper 00 ↗</a>
+        </div>
+      </div>
+      <div>
+        <p class="faber-facts">Faber is a statically typed language for systems and GPU code. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX. It is designed to be written by coding agents and read by humans.</p>
+        <p>Radix is its compiler, with four intermediate representations: HIR, AIR, MIR, and KIR. Optional backends emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. The language is experimental through 1.x; stability begins at 2.0.</p>
+        <p>Documentation lives at <a href="https://faberlang.org" rel="noopener">faberlang.org</a>. The introductory paper is <a href="https://faberlang.org/papers/00-introducing-faber/" rel="noopener">Paper 00</a>. The compiler and related work are at <a href="https://github.com/faberlang" rel="noopener">github.com/faberlang</a>; workloads and papers are in <a href="https://github.com/faberlang/proof" rel="noopener">faberlang/proof</a>.</p>
       </div>
     </section>
 
@@ -644,10 +692,10 @@
           <span class="nm">Faber / Radix</span>
         </div>
         <div class="body">
-          <h3><a href="/case-studies/radix-retrospective.html">Radix compiler roadmap</a></h3>
-          <p>Seven months from a TypeScript prototype to a modularized Rust compiler with GPU codegen, autograd, and multi-locale diagnostics. Five major pivots, and the process that produced them. Current public release is 1.16.</p>
+          <h3><a href="/case-studies/radix-retrospective.html">Faber and the Radix compiler</a></h3>
+          <p>Faber is a statically typed language for systems and GPU code; Radix is its compiler. The case study is the seven-month arc from a TypeScript prototype to a modularized Rust compiler, the five pivots that produced it, and how that work stands today.</p>
           <div class="fact-row">
-            <span class="fact">Current release 1.16</span>
+            <span class="fact">Systems and GPU</span>
             <span class="fact">5 pivots</span>
             <span class="fact">Rust compiler</span>
             <span class="fact">Dec 2025 &ndash; Jul 2026</span>
@@ -709,7 +757,7 @@
         </div>
         <div class="body">
           <h3><a href="/case-studies/the-substrate.html" style="color:var(--marmor)">The Substrate</a></h3>
-          <p style="color:#e0b8b0">Cassio and Vivarium: the infrastructure you build around agents to make them sustainable. Cassio normalizes session transcripts from multiple coding tools. Vivarium coordinates agent roles over mailspaces. Two tools, one closed loop.</p>
+          <p style="color:#e0b8b0">Cassio and Vivi: the infrastructure you build around agents to make them sustainable. Cassio normalizes session transcripts from multiple coding tools. Vivi is three sibling repositories that dispatch agentic engineering jobs across a cluster. Two tools, one closed loop.</p>
           <div class="fact-row">
             <span class="fact">Transcript evidence</span>
             <span class="fact">Thousands of archived sessions</span>
@@ -745,11 +793,11 @@
       </div>
       <div class="inlay">
         <article class="tile t-porph wide">
-          <span class="tag">Language / compiler · Active · private</span>
+          <span class="tag">Language / compiler · Active</span>
           <h3>Faber / Radix</h3>
-          <p>A Latin-derived programming language and Radix, its Rust compiler: one semantic core with multiple locale renderings, HIR/MIR lowering, source emission to Rust, Go, TypeScript, Swift, Python, Haskell, and Faber, plus MIR targets for WebAssembly, LLVM, Metal, and WGSL with staging limitations. Built without prior PL-theory background—chosen because a compiler cannot bluff. Clippy pedantic at deny across the workspace; structured release notes. Current public release is 1.16.</p>
-          <div class="stats"><span><strong>Rust</strong> compiler</span><span><strong>1.16</strong> current release</span><span><strong>Multi-target</strong> codegen</span></div>
-          <div class="links"><a href="https://www.faberlang.dev">faberlang.dev ↗</a><a href="https://github.com/faberlang">github.com/faberlang ↗</a><a href="https://github.com/ianzepp/tree-sitter-faber">Grammar ↗</a></div>
+          <p>A statically typed language for systems and GPU code, designed to be written by coding agents and read by humans. One binary compiles the same source to native code, Apple Metal, and NVIDIA PTX. Radix is its compiler (HIR, AIR, MIR, KIR). Optional backends emit Rust, C, Go, TypeScript, Swift, Python, and WebAssembly. Experimental through 1.x; stability begins at 2.0. Built without prior PL-theory background—chosen because a compiler cannot bluff.</p>
+          <div class="stats"><span><strong>Rust</strong> compiler</span><span><strong>Native + GPU</strong> targets</span><span><strong>Multi-backend</strong> emission</span></div>
+          <div class="links"><a href="https://faberlang.org">faberlang.org ↗</a><a href="https://faberlang.org/papers/00-introducing-faber/">Paper 00 ↗</a><a href="https://github.com/faberlang">github.com/faberlang ↗</a></div>
         </article>
         <article class="tile t-basalt">
           <span class="tag">Agent runtime · Active · private</span>
@@ -759,11 +807,11 @@
           <div class="links"><a href="/case-studies/minted-geek-swarm.html">Case study ↗</a></div>
         </article>
         <article class="tile t-verde">
-          <span class="tag">Seven-day build · Open source</span>
+          <span class="tag">Seven-day build</span>
           <h3>Field Board</h3>
           <p>A real-time collaborative whiteboard with AI board manipulation, written in Rust end to end: Axum and PostgreSQL behind, Leptos and WebAssembly in front, binary protobuf frames between. Seven crates in seven days, February 2026.</p>
           <div class="stats"><span><strong>Rust</strong> end to end</span><span><strong>7</strong> crates</span><span><strong>7</strong> days</span></div>
-          <div class="links"><a href="https://github.com/ianzepp/gauntlet-week-1">Source ↗</a></div>
+          <div class="links"><a href="/case-studies/fieldboard.html">Case study ↗</a></div>
         </article>
         <article class="tile t-aegyp">
           <span class="tag">Evaluation science · Open + private</span>
@@ -772,18 +820,18 @@
           <div class="stats"><span><strong>n-shot</strong> matrices</span><span><strong>Executable</strong> grading</span><span><strong>Model</strong> evals</span></div>
         </article>
         <article class="tile t-giallo">
-          <span class="tag">Programmable platform · Open source</span>
+          <span class="tag">Programmable platform</span>
           <h3>Monk</h3>
           <p>A multi-tenant backend where the schema is data: model-first APIs, per-tenant isolation, observer rings, packages, cron—and protocol adapters that expose the same records over FUSE, FTP, and IRC. The clearest bridge between my enterprise-platform years and the current work.</p>
-          <div class="stats"><span><strong>Open source</strong> platform</span><span><strong>15+</strong> ecosystem repos</span></div>
-          <div class="links"><a href="https://github.com/ianzepp/monk-api">Source ↗</a></div>
+          <div class="stats"><span><strong>Multi-tenant</strong> platform</span><span><strong>15+</strong> ecosystem repos</span></div>
+          <div class="links"><a href="/case-studies/monk-api.html">Case study ↗</a></div>
         </article>
         <article class="tile t-pomp wide">
           <span class="tag">Agent kernels · Mixed</span>
           <h3>The kernel lineage</h3>
-          <p>A line of experiments in how agents should execute: Abbot’s persistent daemon, Prior’s typed frames and kernel routing, Muninn’s polyglot protocol family, Fleet’s Mind/Head/Hand orchestration—plus Cassio for transcript processing and Vivarium for a local-first project mailspace.</p>
+          <p>A line of experiments in how agents should execute: Abbot’s persistent daemon, Prior’s typed frames and kernel routing, Muninn’s polyglot protocol family, Fleet’s Mind/Head/Hand orchestration—plus Cassio for transcript processing and Vivi for cluster dispatch of agentic engineering jobs.</p>
           <div class="stats"><span><strong>6</strong> related systems</span><span><strong>Rust / TS / Go</strong> cores</span></div>
-          <div class="links"><a href="https://github.com/ianzepp/abbot">Abbot ↗</a><a href="https://github.com/ianzepp/cassio">Cassio ↗</a></div>
+          <div class="links"><a href="https://github.com/ianzepp/cassio">Cassio ↗</a><a href="https://github.com/ianzepp/vivi">Vivi ↗</a></div>
         </article>
       </div>
       <div class="inlay-sub"><span class="label">Satellites</span></div>
@@ -883,17 +931,17 @@
         <article class="tile t-porph wide">
           <span class="tag">Multi-agent loops</span>
           <h3><span style="color:var(--gilt)">/</span>fleet</h3>
-          <p>The newest, and a favorite: <strong>Mind, Head, and Hand roles</strong> for multi-agent project loops, with stewardship and dead-man continuation. Built on Vivi mailspaces, so agents coordinate over agent-to-agent messages inside the mailspace instead of shared memory.</p>
+          <p>The newest, and a favorite: <strong>Mind, Head, and Hand roles</strong> for multi-agent project loops, with stewardship and dead-man continuation. Built on Vivi, so agents coordinate by dispatching work instead of sharing memory.</p>
         </article>
         <article class="tile t-verde">
-          <span class="tag">Work-flow spine</span>
-          <h3><span style="color:var(--gilt)">/</span>campaign · <span style="color:var(--gilt)">/</span>factory · <span style="color:var(--gilt)">/</span>delivery</h3>
-          <p>The work-flow spine, used on practically everything. <strong>Campaigns and sub-campaigns</strong> organize the flow of work; a factory defines the phases for each unit; every phase gets a ledger that tracks it to completion.</p>
+          <span class="tag">Engineering pipeline · Shipyard</span>
+          <h3><span style="color:var(--gilt)">/</span>campaign · <span style="color:var(--gilt)">/</span>factory · <span style="color:var(--gilt)">/</span>delivery · <span style="color:var(--gilt)">/</span>polish</h3>
+          <p><a href="https://github.com/ianzepp/shipyard">Shipyard</a> is the skill pack for that spine: idea, goal, campaign, delivery spec, slices, implementation, audit, polish. Campaigns organize the work; a factory defines the phases; each phase gets a ledger. Polish is a per-file loop backed by a deterministic analyzer.</p>
         </article>
         <article class="tile t-giallo">
           <span class="tag">Per-file loop</span>
           <h3><span style="color:var(--porphyry-deep)">/</span>polish</h3>
-          <p>A per-file improvement loop backed by a <strong>deterministic analyzer</strong> that moves judgment calls out of the model and into repeatable checks. Polish is what keeps boilerplate LLM code from becoming slop.</p>
+          <p>A per-file improvement loop backed by a <strong>deterministic analyzer</strong> that moves judgment calls out of the model and into repeatable checks. Part of Shipyard; polish is what keeps boilerplate LLM code from becoming slop.</p>
         </article>
         <article class="tile t-aegyp">
           <span class="tag">Hygiene ratchets</span>
@@ -908,7 +956,7 @@
         <article class="tile t-pomp wide">
           <span class="tag">Agent mailspaces</span>
           <h3><span style="color:var(--gilt)">/</span>mail + Vivi</h3>
-          <p>A <strong>local-first project mailspace and coordination toolkit for LLM agents</strong>: tasks, agent-to-agent mail inside the mailspace, memos, roles, and work graphs in <code>.vivi/</code>, plus the Tugboat, Speedboat, and Pump coordination tools. Pump dispatches jobs across a multi-machine cluster to pools on Docker, SSH, Fly.io, and RunPod, with a loopback LLM proxy and credential pools. <a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a> is email transport, IMAP/SMTP sync, and a local archive. <a href="https://github.com/ianzepp/vivi-server">vivi-server</a> is a public rendezvous server for Vivi chat, with rooms backed by real Vivi mailspaces.</p>
+          <p>Three sibling repositories — <a href="https://github.com/ianzepp/vivi">vivi</a>, <a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a>, and <a href="https://github.com/ianzepp/vivi-server">vivi-server</a>. Built distributed dispatch for agentic engineering jobs across a multi-machine cluster.</p>
         </article>
       </div>
       <div class="chips" aria-label="Supporting skills">
@@ -1031,7 +1079,7 @@
           </details>
           <details>
             <summary><span class="ledger-date">2000</span><span class="ledger-title">KMap enters the Nmap ecosystem</span><span class="ledger-grade" data-grade="A">A</span></summary>
-            <div class="ledger-body"><p>Nmap’s contemporary release announcement names “a KDE front end by Ian Zepp”; the mailing-list archive preserves my KMap 0.7 announcement, Linux and FreeBSD notes included. Separately, the KDE 3.5 API reference preserves <code>KStringHandler</code> in kdelibs/kdecore with the copyright line “Copyright (C) 1999 Ian Zepp (icszepp@islc.net)”&mdash;original author of a core KDE library class shipped with every KDE installation.</p><a href="https://insecure.org/stf/Nmap-2.50-Release.html">Nmap release archive ↗</a><a href="https://seclists.org/nmap-announcement/2000/1">KMap announcement ↗</a><a href="https://api.kde.org/legacy/3.5-api/kdelibs-apidocs/kdecore/html/kstringhandler_8h_source.html">KStringHandler source ↗</a></div>
+            <div class="ledger-body"><p>Nmap’s contemporary release announcement names “a KDE front end by Ian Zepp”; the mailing-list archive preserves my KMap 0.7 announcement, Linux and FreeBSD notes included. Separately, the KDE 3.5 API reference preserves <code>KStringHandler</code> in kdelibs/kdecore with the copyright line “Copyright (C) 1999 Ian Zepp (icszepp@islc.net)”&mdash;original author of a core KDE library class shipped with every KDE installation.</p><a href="https://insecure.org/stf/Nmap-2.50-Release.html">Nmap release archive ↗</a><a href="https://seclists.org/nmap-announce/2000/1">KMap announcement ↗</a><a href="https://api.kde.org/legacy/3.5-api/kdelibs-apidocs/kdecore/html/kstringhandler_8h_source.html">KStringHandler source ↗</a></div>
           </details>
           <details>
             <summary><span class="ledger-date">2002—07</span><span class="ledger-title">Real estate and early Salesforce</span><span class="ledger-grade" data-grade="B">B</span></summary>
@@ -1107,35 +1155,13 @@
   <div class="section-label">Featured Work</div>
 
   <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/gauntlet-ghostfolio">gauntlet-ghostfolio</a> <span class="badge-commits">4788 commits</span></div>
-    <div class="project-desc">gauntlet-ghostfolio</div>
-  </div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/vivi">vivi</a> <span class="badge-commits">3047 commits</span></div>
-    <div class="project-desc">Local-first project mailspace for LLM agents: tasks, mail, memos, roles and work graphs in .vivi/, plus the Tugboat, Speedboat and Pump coordination tools</div>
-  </div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/monk-api">monk-api</a> <span class="badge-commits">1131 commits</span></div>
-    <div class="project-desc">Multi-tenant Platform-as-a-Service API built with Hono and TypeScript</div>
-  </div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/abbot">abbot</a> <span class="badge-commits">617 commits</span></div>
-    <div class="project-desc">Persistent, tool-using AI daemon with SQLite state store and OpenAI-compatible APIs</div>
+    <div class="project-name"><a href="https://github.com/ianzepp/vivi">vivi</a> <span class="badge-commits">3851 commits</span></div>
+    <div class="project-desc">Distributed dispatch for agentic engineering jobs across a multi-machine cluster</div>
   </div>
 
   <div class="project">
     <div class="project-name"><a href="https://github.com/ianzepp/monk-os-kernel">monk-os-kernel</a> <span class="badge-commits">539 commits</span></div>
     <div class="project-desc">Monk OS</div>
-  </div>
-
-  <div class="section-label">Previous Projects</div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/gauntlet-week-1">gauntlet-week-1</a> <span class="badge-commits">511 commits</span></div>
-    <div class="project-desc">Collaborative whiteboard where users draw, chat, and let AI rearrange objects</div>
   </div>
 
   <div class="project">
@@ -1147,6 +1173,13 @@
     <div class="project-name"><a href="https://github.com/ianzepp/fleet">fleet</a> <span class="badge-commits">225 commits</span></div>
     <div class="project-desc">Fleet skill — Mind/Head/Hand multi-agent project loops (Abbot pattern)</div>
   </div>
+
+  <div class="project">
+    <div class="project-name"><a href="https://github.com/ianzepp/vivi-server">vivi-server</a> <span class="badge-commits">210 commits</span></div>
+    <div class="project-desc">Public rendezvous server for Vivi chat</div>
+  </div>
+
+  <div class="section-label">Previous Projects</div>
 
   <div class="project">
     <div class="project-name"><a href="https://github.com/ianzepp/vivi-mail">vivi-mail</a> <span class="badge-commits">208 commits</span></div>
@@ -1164,17 +1197,12 @@
   </div>
 
   <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/interface-ai-th1">interface-ai-th1</a> <span class="badge-commits">169 commits</span></div>
-    <div class="project-desc">LLM-authored browser capabilities and their deterministic replay, with reviewed evidence and a credential-scanning commit gate.</div>
+    <div class="project-name"><a href="https://github.com/ianzepp/shipyard">shipyard</a> <span class="badge-commits">146 commits</span></div>
+    <div class="project-desc">Agent skills for the engineering pipeline: idea → goal → campaign → delivery spec → slices → implementation → audit → polish.</div>
   </div>
 
   <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/vivi-server">vivi-server</a> <span class="badge-commits">163 commits</span></div>
-    <div class="project-desc">Public rendezvous server for vivi chat — rooms backed by real vivi mailspaces</div>
-  </div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/cassio">cassio</a> <span class="badge-commits">122 commits</span></div>
+    <div class="project-name"><a href="https://github.com/ianzepp/cassio">cassio</a> <span class="badge-commits">124 commits</span></div>
     <div class="project-desc">AI transcript AST processor - converts Claude Code, Codex, and OpenCode session logs into readable transcripts</div>
   </div>
 
@@ -1204,23 +1232,13 @@
   </div>
 
   <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/gauntlet-skyfi-mcp">gauntlet-skyfi-mcp</a> <span class="badge-commits">83 commits</span></div>
-    <div class="project-desc">gauntlet-skyfi-mcp</div>
-  </div>
-
-  <div class="project">
     <div class="project-name"><a href="https://github.com/ianzepp/legacylens">legacylens</a> <span class="badge-commits">78 commits</span></div>
     <div class="project-desc">RAG system for querying legacy COBOL codebases via natural language</div>
   </div>
 
   <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/fleeting-chat">fleeting-chat</a> <span class="badge-commits">74 commits</span></div>
+    <div class="project-name"><a href="https://github.com/ianzepp/fleeting-chat">fleeting-chat</a> <span class="badge-commits">75 commits</span></div>
     <div class="project-desc">fleeting.chat — HTTP agent-to-agent rendezvous (2–8 seats, llms.txt contract)</div>
-  </div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/gauntlet-servicecore">gauntlet-servicecore</a> <span class="badge-commits">61 commits</span></div>
-    <div class="project-desc">gauntlet-servicecore</div>
   </div>
 
   <div class="project">
@@ -1254,6 +1272,16 @@
   </div>
 
   <div class="project">
+    <div class="project-name"><a href="https://github.com/ianzepp/grok-router">grok-router</a> <span class="badge-commits">39 commits</span></div>
+    <div class="project-desc">Command line for the grok model router config.</div>
+  </div>
+
+  <div class="project">
+    <div class="project-name"><a href="https://github.com/ianzepp/dictate">dictate</a> <span class="badge-commits">38 commits</span></div>
+    <div class="project-desc">Local hotkey dictation: Whisper Turbo, a resident cleanup model, and a menu-bar paste app.</div>
+  </div>
+
+  <div class="project">
     <div class="project-name"><a href="https://github.com/ianzepp/abbotik-homebrew-tap">abbotik-homebrew-tap</a> <span class="badge-commits">27 commits</span></div>
     <div class="project-desc">Homebrew tap for Abbotik tools</div>
   </div>
@@ -1266,11 +1294,6 @@
   <div class="project">
     <div class="project-name"><a href="https://github.com/ianzepp/monk-cli">monk-cli</a> <span class="badge-commits">25 commits</span></div>
     <div class="project-desc">Rust CLI for the Monk API</div>
-  </div>
-
-  <div class="project">
-    <div class="project-name"><a href="https://github.com/ianzepp/dictate">dictate</a> <span class="badge-commits">23 commits</span></div>
-    <div class="project-desc">Local hotkey dictation: Whisper Turbo, a resident cleanup model, and a menu-bar paste app.</div>
   </div>
 
   <div class="project">
@@ -1337,11 +1360,6 @@
     </div>
 
     <div class="project">
-      <div class="project-name"><a href="https://github.com/ianzepp/gauntlet-upstream-ecommerce">gauntlet-upstream-ecommerce</a> <span class="badge-commits">10</span></div>
-      <div class="project-desc">gauntlet-upstream-ecommerce</div>
-    </div>
-
-    <div class="project">
       <div class="project-name"><a href="https://github.com/ianzepp/holdover">holdover</a> <span class="badge-commits">10</span></div>
       <div class="project-desc">Long distance shooting simulation game</div>
     </div>
@@ -1353,7 +1371,7 @@
 
     <div class="project">
       <div class="project-name"><a href="https://github.com/ianzepp/tree-sitter-faber">tree-sitter-faber</a> <span class="badge-commits">9</span></div>
-      <div class="project-desc">Tree-sitter grammar for Faber (Latin programming language)</div>
+      <div class="project-desc">Tree-sitter grammar for Faber</div>
     </div>
 
     <div class="project">
@@ -1377,18 +1395,13 @@
     </div>
 
     <div class="project">
-      <div class="project-name"><a href="https://github.com/ianzepp/claude-mailer">claude-mailer</a> <span class="badge-commits">5</span></div>
-      <div class="project-desc">CLI tool for sending HTML emails via Proton Bridge SMTP/IMAP</div>
-    </div>
-
-    <div class="project">
       <div class="project-name"><a href="https://github.com/ianzepp/github2md">github2md</a> <span class="badge-commits">5</span></div>
       <div class="project-desc">Export GitHub issues to Markdown files</div>
     </div>
 
     <div class="project">
       <div class="project-name"><a href="https://github.com/ianzepp/xpaper">xpaper</a> <span class="badge-commits">5</span></div>
-      <div class="project-desc">Morning newspaper PDF from your X feed — agent skill + Python render CLI (Vivarium-style)</div>
+      <div class="project-desc">Morning newspaper PDF from your X feed — agent skill + Python render CLI</div>
     </div>
 
     <div class="project">
@@ -1424,8 +1437,8 @@
 
   <footer>
     <div class="stylobate">
-      <span>Ian Zepp · ianzepp.dev · I am the OG <a href="https://staphengineer.com" rel="noopener">staff engineer</a> · <a href="https://nachtbagger.com" rel="noopener">Beatbaggers allowed</a> · Konami Code Compatible</span>
-      <span>Project source and GitHub inventory: September 30, 2026; historical series dated separately · <a href="#top">Back to top ↑</a></span>
+      <span>Ian Zepp · ianzepp.dev · <a href="https://faberlang.org" rel="noopener">Faber</a> · I am the OG <a href="https://staphengineer.com" rel="noopener">staff engineer</a> · <a href="https://nachtbagger.com" rel="noopener">Beatbaggers allowed</a> · Konami Code Compatible</span>
+      <span>Project source and GitHub inventory: December 15, 2026; historical series dated separately · <a href="#top">Back to top ↑</a></span>
     </div>
   </footer>
 
@@ -1478,10 +1491,10 @@
         'boot> now',
         '  Seven case studies · seven-act career · 1996—present',
         '  Enter a domain, then verify the system.',
-        '  Currently building in Rust.',
+        '  Currently building Faber.',
         '',
         'boot> lab',
-        '  Radix compiler · Faber 1.16 · multi-target · GPU',
+        '  Faber · Radix compiler · native + GPU',
         '  Swarm runtime, CLI and hub',
         '  More than 100 public GitHub repositories',
         '',
